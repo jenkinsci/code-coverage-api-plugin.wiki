@@ -1,18 +1,18 @@
 This plugin serves as API to integrate and publish multiple coverage report types. More information see https://jenkins.io/projects/gsoc/2018/code-coverage-api-plugin/.
 
 ## How to Implement it
-You need do two things to implement Code Coverage API plugin:
-* convert other coverage report to our report format.
-* implement a extension point, and return the converted report.
+You need to do two things to implement Code Coverage API plugin:
+* convert other coverage reports to our report format.
+* implement an extension point, and return the converted report.
 
 ## Report Format
 
-If you want implement a new plugin, you need to convert other coverage reports format to our XML format (or its equivalent java `org.w3c.Document` object), it is a format simplified by Cobertura report.
+If you want to implement a new plugin, you need to convert other coverage reports format to our XML format (or its equivalent java `org.w3c.Document` object), it is a format simplified by Cobertura report.
 
 ### Line Element
 We use `<line number="{lineNumber}" hits="{hitNumber}" branch="{true|false}" (optional)condition-coverage="percentage%(coveredBranch/branchNumber)">` as the basic element.
 
-If `hits` is set a value larger than 0, this line will be view as a covered line. If `branch` is set to true, it means it has branch and you need to set condition coverage to `condition-coverage` in format like this `50%(1/2)`.
+If `hits` is set a value larger than 0, this line will be view as a covered line. If `branch` is set to true, it means it has branch and you need to set condition coverage to `condition-coverage` in a format like `50%(1/2)`.
 
 We calculate line coverage by fellowing the below rules:
 
@@ -22,9 +22,9 @@ We calculate line coverage by fellowing the below rules:
 
 ### Other Elements
 
-For other elements, we only need two values - element type, element name. If you use the `CoverageParser` we provide, we will use element tag as type and name attribute as name. You can also implement `CoverageParser` to custom it.
+For other elements, we only need two values - element type, element name. If you use the `CoverageParser` we provide, we will use element tag as the type and name attribute as a name. You can also implement `CoverageParser` to custom it.
 
-If you use element types (like `function`, `module`) that we didn't support, you need to register `CoverageElement`s and implement an simple parser. See [llvm-cov Plugin](https://github.com/jenkinsci/llvm-cov-plugin) to get more details.
+If you use element types (like `function`, `module`) that we didn't support, you need to register `CoverageElement`s and implement a simple parser. See [llvm-cov Plugin](https://github.com/jenkinsci/llvm-cov-plugin) to get more details.
 
 
 ### report example:
@@ -51,7 +51,7 @@ If you use element types (like `function`, `module`) that we didn't support, you
 
 ## Extension Point
 
-you need  implement CoverageReportAdapter extension point to implement a coverage api plugin.
+you need implement CoverageReportAdapter extension point to implement a coverage api plugin.
 
 For example, by using the provided abstract layer, we can implement JaCoCo like this:
 ```java
