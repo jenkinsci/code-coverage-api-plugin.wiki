@@ -14,17 +14,17 @@ We use `<line number="{lineNumber}" hits="{hitNumber}" branch="{true|false}" (op
 
 If `hits` is set a value larger than 0, this line will be view as a covered line. If `branch` is set to true, it means it has branch and you need to set condition coverage to `condition-coverage` in a format like `50%(1/2)`.
 
-We calculate line coverage by fellowing the below rules:
+We calculate line coverage by following the below rules:
 
-* Any element contains **line** elements will have a coverage ratio value calcaluted by its child line elements.
-* Any element contains **other** child elements will have a coverage ratio value calcaluted by its child elements coverage ratio. 
-* If an element has both line elements and other type elements, the ratio value calculated by other child coverage elements will over the one by line elements.
+* Any element that contains **line** elements will have a coverage ratio value calculated by its child line elements.
+* Any element that contains **other** child elements will have a coverage ratio value calculated by its child elements coverage ratio. 
+* If an element has both line elements and other type elements, the ratio value calculated by other child coverage elements will override the one by line elements.
 
 ### Other Elements
 
-For other elements, we only need two values - element type, element name. If you use the `CoverageParser` we provide, we will use element tag as the type and name attribute as a name. You can also implement `CoverageParser` to custom it.
+For other elements, we only need two values - element type, element name. If you use the `CoverageParser` implementation we provide, we will use element tag as the type and name attribute as the name. You can also implement `CoverageParser` to customize it.
 
-If you use element types (like `function`, `module`) that we didn't support, you need to register `CoverageElement`s and implement a simple parser. See [llvm-cov Plugin](https://github.com/jenkinsci/llvm-cov-plugin) to get more details.
+If you use element types (like `function`, `module`) that we don't support, you need to register `CoverageElement`s and implement a simple parser. See [llvm-cov Plugin](https://github.com/jenkinsci/llvm-cov-plugin) to get more details.
 
 
 ### report example:
